@@ -1,4 +1,4 @@
-# SoftTouch Bamboo E‑bike MVP
+# Bamboo-e-bike Bamboo E‑bike MVP
 
 A Flutter + Node.js demo app for a bamboo e‑bike rental service on a Ghana university campus. The UI follows the Figma design in `figma_design/` with an eco‑green Material 3 theme, accessibility emphasis, and a minimal local backend.
 
@@ -18,7 +18,7 @@ A Flutter + Node.js demo app for a bamboo e‑bike rental service on a Ghana uni
 
 ## Repo Layout
 ```
-softtouch/
+Bamboo-e-bike/
 ├─ app/                     # Flutter app
 │  ├─ lib/src/core/         # providers, networking (Dio)
 │  ├─ lib/src/features/     # feature modules (auth, home, booking, ride, etc.)
@@ -37,7 +37,7 @@ softtouch/
 ## Backend: Run Locally (port 4000)
 Terminal A:
 ```bash
-cd ~/softtouch/backend
+cd ~/Bamboo-e-bike/backend
 npm install
 npm run start
 # server: http://localhost:4000
@@ -66,14 +66,14 @@ flutter devices   # should list the running emulator
 
 3) Run the Flutter app
 ```bash
-cd /home/sam/Projects/softtouch/app
+cd ~/Bamboo-e-bike/app
 flutter pub get
 flutter run           # or: flutter run -d <DEVICE_ID>
 ```
 
 ### Option 2: Native Linux host
 ```bash
-cd /home/sam/Projects/softtouch/app
+cd ~/Bamboo-e-bike/app
 flutter pub get
 flutter emulators --launch <EMULATOR_ID>
 flutter run -d <EMULATOR_ID>
@@ -82,11 +82,11 @@ flutter run -d <EMULATOR_ID>
 ## Quick Start (two terminals)
 Terminal A – backend:
 ```bash
-cd /home/sam/Projects/softtouch/backend && npm install && npm run start
+cd ~/Bamboo-e-bike/backend && npm install && npm run start
 ```
 Terminal B – app:
 ```bash
-cd /home/sam/Projects/softtouch/app
+cd ~/Bamboo-e-bike/app
 flutter pub get
 flutter run
 ```
@@ -119,10 +119,10 @@ flutter run
 ## Scripts / Commands Cheat‑sheet
 ```bash
 # Backend
-cd ~/softtouch/backend && npm install && npm run start
+cd ~/Bamboo-e-bike/backend && npm install && npm run start
 
 # App (format + analyze)
-cd ~/softtouch/app
+cd ~/Bamboo-e-bike/app
 dart format . && flutter analyze
 ```
 
