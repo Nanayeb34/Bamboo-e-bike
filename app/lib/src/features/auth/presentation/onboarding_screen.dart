@@ -18,6 +18,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   String language = 'en';
   bool accessibilityNeeds = false;
   bool notifications = true;
+  String? school;
 
   @override
   void dispose() {
@@ -30,16 +31,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('auth_token', 'demo-token');
     await prefs.setString('user_name', nameCtrl.text.trim());
-    await prefs.setString(
-        'bamboo_bike_user',
-        {
-          'name': nameCtrl.text.trim(),
-          'email': emailCtrl.text.trim(),
-          'userType': userType,
-          'language': language,
-          'accessibilityNeeds': accessibilityNeeds,
-          'notifications': notifications,
-        }.toString());
+    if (school != null && school!.isNotEmpty) {
+      await prefs.setString('user_school', school!);
+    }
+    await prefs.setString('bamboo_bike_user', {
+      'name': nameCtrl.text.trim(),
+      'email': emailCtrl.text.trim(),
+      'userType': userType,
+      'language': language,
+      'accessibilityNeeds': accessibilityNeeds,
+      'notifications': notifications,
+      'school': school,
+    }.toString());
     ref.read(authTokenProvider.notifier).state = 'demo-token';
   }
 
@@ -182,9 +185,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             TextField(
               controller: emailCtrl,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                  labelText: 'University Email',
-                  hintText: 'student@university.edu.gh'),
+              decoration: const InputDecoration(labelText: 'University Email', hintText: 'student@university.edu.gh'),
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
@@ -199,13 +200,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
+              value: school,
+              decoration: const InputDecoration(labelText: 'University / School'),
+              items: const [
+                DropdownMenuItem(value: 'University of Ghana', child: Text('University of Ghana')),
+                DropdownMenuItem(value: 'KNUST', child: Text('KNUST')),
+                DropdownMenuItem(value: 'University of Cape Coast', child: Text('University of Cape Coast')),
+              ],
+              onChanged: (v) => setState(() => school = v),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
               value: language,
-              decoration:
-                  const InputDecoration(labelText: 'Language Preference'),
+              decoration: const InputDecoration(labelText: 'Language Preference'),
               items: const [
                 DropdownMenuItem(value: 'en', child: Text('English')),
-                DropdownMenuItem(
-                    value: 'fr', child: Text('French (Coming Soon)')),
+                DropdownMenuItem(value: 'fr', child: Text('French (Coming Soon)')),
                 DropdownMenuItem(value: 'tw', child: Text('Twi (Coming Soon)')),
               ],
               onChanged: (v) => setState(() => language = v ?? 'en'),
@@ -257,9 +267,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _canProceed() {
     if (step == 1) {
       final email = emailCtrl.text.trim();
-      return nameCtrl.text.trim().isNotEmpty &&
-          email.contains('@') &&
-          userType.isNotEmpty;
+      return nameCtrl.text.trim().isNotEmpty && email.contains('@') && userType.isNotEmpty && (school != null && school!.isNotEmpty);
     }
     return true;
   }

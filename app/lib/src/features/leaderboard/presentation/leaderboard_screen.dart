@@ -255,6 +255,79 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             itemCount: data.length,
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          // Challenge Friends
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: const [
+                      Icon(Icons.add, color: Color(0xFF16A34A)),
+                      SizedBox(width: 8),
+                      Text('Challenge Friends', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    ]),
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.search),
+                            hintText: 'Search by username or email...',
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(onPressed: () {}, child: const Icon(Icons.add))
+                    ]),
+                    const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(8)),
+                      child: Row(children: const [
+                        Icon(Icons.bolt, color: Color(0xFF1D4ED8)),
+                        SizedBox(width: 8),
+                        Expanded(child: Text('Weekly Challenge\nInvite friends to compete in weekly distance challenges and promote eco-friendly transport together!', style: TextStyle(color: Color(0xFF1D4ED8)))),
+                      ]),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          // Weekly Achievements
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Card(
+                color: const Color(0xFFF0FDF4),
+                shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: Color(0xFFBBF7D0)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('Weekly Achievements', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 12),
+                    Row(children: const [
+                      Expanded(child: _AchievementCard(icon: Icons.emoji_events, title: 'Top 5', subtitle: 'This week')),
+                      SizedBox(width: 12),
+                      Expanded(child: _AchievementCard(icon: Icons.spa, title: 'Eco Champion', subtitle: '14.5 kg CO₂')),
+                      SizedBox(width: 12),
+                      Expanded(child: _AchievementCard(icon: Icons.local_fire_department, title: 'Streak', subtitle: '5 days')),
+                    ]),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
     );
@@ -347,6 +420,25 @@ class _PodiumBlock extends StatelessWidget {
             )
           ],
         ),
+      ],
+    );
+  }
+}
+
+class _AchievementCard extends StatelessWidget {
+  const _AchievementCard({required this.icon, required this.title, required this.subtitle});
+  final IconData icon;
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(icon, color: const Color(0xFF16A34A), size: 36),
+        const SizedBox(height: 8),
+        Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+        Text(subtitle, style: const TextStyle(fontSize: 12, color: Colors.black87)),
       ],
     );
   }

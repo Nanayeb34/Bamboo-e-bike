@@ -25,3 +25,8 @@ final userFirstNameProvider = FutureProvider<String?>((ref) async {
   }
   return null;
 });
+
+final userSchoolProvider = FutureProvider<String?>((ref) async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getString('user_school');
+});

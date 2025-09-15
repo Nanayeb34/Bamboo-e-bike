@@ -12,6 +12,7 @@ class _AccountProfileScreenState extends State<AccountProfileScreen> {
   final nameCtrl = TextEditingController(text: 'User Name');
   final emailCtrl = TextEditingController(text: 'user@university.edu.gh');
   String userType = 'student';
+  String? school = 'University of Ghana';
   bool accessibilityNeeds = false;
 
   @override
@@ -41,14 +42,10 @@ class _AccountProfileScreenState extends State<AccountProfileScreen> {
         children: [
           Card(
             child: ListTile(
-              leading:
-                  const CircleAvatar(radius: 28, child: Icon(Icons.person)),
+              leading: const CircleAvatar(radius: 28, child: Icon(Icons.person)),
               title: Text(nameCtrl.text),
               subtitle: Text(userType),
-              trailing: editing
-                  ? OutlinedButton(
-                      onPressed: () {}, child: const Text('Change Photo'))
-                  : null,
+              trailing: editing ? OutlinedButton(onPressed: () {}, child: const Text('Change Photo')) : null,
             ),
           ),
           const SizedBox(height: 12),
@@ -76,10 +73,19 @@ class _AccountProfileScreenState extends State<AccountProfileScreen> {
                     DropdownMenuItem(value: 'faculty', child: Text('Faculty')),
                     DropdownMenuItem(value: 'staff', child: Text('Staff')),
                   ],
-                  onChanged: editing
-                      ? (v) => setState(() => userType = v ?? 'student')
-                      : null,
-                )
+                  onChanged: editing ? (v) => setState(() => userType = v ?? 'student') : null,
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  value: school,
+                  decoration: const InputDecoration(labelText: 'University / School'),
+                  items: const [
+                    DropdownMenuItem(value: 'University of Ghana', child: Text('University of Ghana')),
+                    DropdownMenuItem(value: 'KNUST', child: Text('KNUST')),
+                    DropdownMenuItem(value: 'University of Cape Coast', child: Text('University of Cape Coast')),
+                  ],
+                  onChanged: editing ? (v) => setState(() => school = v) : null,
+                ),
               ]),
             ),
           ),
@@ -87,9 +93,7 @@ class _AccountProfileScreenState extends State<AccountProfileScreen> {
           Card(
             child: SwitchListTile(
               value: accessibilityNeeds,
-              onChanged: editing
-                  ? (v) => setState(() => accessibilityNeeds = v)
-                  : null,
+              onChanged: editing ? (v) => setState(() => accessibilityNeeds = v) : null,
               title: const Text('Wheelchair Accessible Bikes Only'),
               subtitle: const Text('Show only accessible bike options'),
             ),
@@ -98,15 +102,9 @@ class _AccountProfileScreenState extends State<AccountProfileScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Row(children: [
-                Expanded(
-                    child: FilledButton(
-                        onPressed: () => setState(() => editing = false),
-                        child: const Text('Save Changes'))),
+                Expanded(child: FilledButton(onPressed: () => setState(() => editing = false), child: const Text('Save Changes'))),
                 const SizedBox(width: 8),
-                Expanded(
-                    child: OutlinedButton(
-                        onPressed: () => setState(() => editing = false),
-                        child: const Text('Cancel'))),
+                Expanded(child: OutlinedButton(onPressed: () => setState(() => editing = false), child: const Text('Cancel'))),
               ]),
             )
         ],

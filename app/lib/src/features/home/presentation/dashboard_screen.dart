@@ -3,11 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/data/api_repository.dart';
 import '../../../core/providers.dart';
 
-class DashboardScreen extends ConsumerWidget {
+class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends ConsumerState<DashboardScreen> {
+  bool accessibleOnly = false;
+
+  @override
+  Widget build(BuildContext context) {
     final stationsAsync = ref.watch(stationsProvider);
     final firstNameAsync = ref.watch(userFirstNameProvider);
 
@@ -100,20 +107,16 @@ class DashboardScreen extends ConsumerWidget {
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(color: Colors.white24),
                                 ),
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 12),
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
                                 child: Row(
                                   children: const [
-                                    Icon(Icons.directions_bike,
-                                        color: Colors.white70),
+                                    Icon(Icons.directions_bike, color: Colors.white70),
                                     SizedBox(width: 8),
                                     Expanded(
                                       child: Text('Select a bike station',
-                                          style:
-                                              TextStyle(color: Colors.white70)),
+                                          style: TextStyle(color: Colors.white70)),
                                     ),
-                                    Icon(Icons.keyboard_arrow_down,
-                                        color: Colors.white70),
+                                    Icon(Icons.keyboard_arrow_down, color: Colors.white70),
                                   ],
                                 ),
                               ),
@@ -155,30 +158,52 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text('Station Status',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Station Status',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                      Row(children: [
+                        const Icon(Icons.accessible, size: 18, color: Color(0xFF1D4ED8)),
+                        const SizedBox(width: 6),
+                        const Text('Accessible only'),
+                        Switch(
+                          value: accessibleOnly,
+                          onChanged: (v) => setState(() => accessibleOnly = v),
+                          activeColor: const Color(0xFF16A34A),
+                        ),
+                      ])
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   stationsAsync.when(
                     data: (stations) => Column(
                       children: [
-                        for (final s in stations)
+                        for (final s in stations.where((s) => !accessibleOnly || (s.accessible ?? 0) > 0))
                           Card(
                             child: ListTile(
                               title: Text(s.name),
-                              subtitle:
-                                  Text('🚴 ${s.bikes}   ♿ ${s.accessible}'),
+                              subtitle: Text('🚴 ${s.bikes}   ♿ ${s.accessible}'),
                               trailing: FilledButton(
                                 onPressed: s.bikes == 0
                                     ? null
-                                    : () => Navigator.of(context)
-                                        .pushNamed('/booking'),
+                                    : () => Navigator.of(context).pushNamed('/booking'),
                                 style: s.bikes != 0
                                     ? FilledButton.styleFrom(
-                                        backgroundColor:
-                                            const Color(0xFF16A34A))
+                                        backgroundColor: const Color(0xFF16A34A))
                                     : null,
                                 child: Text(s.bikes == 0 ? 'Empty' : 'Book'),
+                              ),
+                            ),
+                          ),
+                        if (!stations.any((s) => s.name == 'Sports Complex'))
+                          Card(
+                            child: ListTile(
+                              title: const Text('Sports Complex'),
+                              subtitle: const Text('⏱ 350m    🚴 0 bikes    ♿ 0 accessible'),
+                              trailing: FilledButton(
+                                onPressed: null,
+                                child: const Text('Empty'),
                               ),
                             ),
                           ),

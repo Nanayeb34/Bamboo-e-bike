@@ -38,13 +38,24 @@ class RideHistoryScreen extends ConsumerWidget {
                       Card(
                         child: Padding(
                           padding: const EdgeInsets.all(16),
-                          child: Row(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _StatBlock(label: 'km traveled', value: totalDistance.toStringAsFixed(1)),
-                              const SizedBox(width: 16),
-                              _StatBlock(label: 'kg CO₂ saved', value: totalCO2.toStringAsFixed(1)),
-                              const SizedBox(width: 16),
-                              _StatBlock(label: 'total spent', value: 'GH₵ ${totalCost.toStringAsFixed(2)}'),
+                              Row(children: const [
+                                Icon(Icons.eco, color: Color(0xFF16A34A)),
+                                SizedBox(width: 8),
+                                Text('Your Journey Summary', style: TextStyle(fontWeight: FontWeight.w600)),
+                              ]),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  _StatBlock(label: 'km traveled', value: totalDistance.toStringAsFixed(1)),
+                                  const SizedBox(width: 16),
+                                  _StatBlock(label: 'kg CO₂ saved', value: totalCO2.toStringAsFixed(1)),
+                                  const SizedBox(width: 16),
+                                  _StatBlock(label: 'total spent', value: 'GH₵ ${totalCost.toStringAsFixed(2)}'),
+                                ],
+                              ),
                             ],
                           ),
                         ),
